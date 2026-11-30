@@ -62,6 +62,12 @@ hl.config({
         no_donation_nag = true,
     },
 
+    -- Only windows opting into render_unfocused receive this background feedback.
+    -- Resolve's native editing operations need normal UI cadence on an inactive workspace.
+    misc = {
+        render_unfocused_fps = 60,
+    },
+
     input = {
         sensitivity = -0.4,
     },
@@ -71,18 +77,36 @@ hl.config({
     },
 })
 
--- Native editing shortcuts can make Resolve request activation; keep the user's current window focused.
+-- Review Resolve on the same monitor as the editing terminals.
+hl.workspace_rule({ workspace = "9", monitor = "DP-3" })
+
+-- Keep REAPER and its render windows on a dedicated workspace on the editing monitor.
+hl.workspace_rule({ workspace = "8", monitor = "DP-3" })
 hl.window_rule({
-    name = "resolve-background-editing",
-    match = { class = "^resolve$" },
+    name = "reaper-background-editing",
+    match = { class = "^(REAPER|reaper)$" },
+    workspace = "8 silent",
+    no_initial_focus = true,
     focus_on_activate = false,
 })
 
--- Slow SaveProject calls can briefly create a generic progress window.
+-- Keep Resolve and its progress dialogs on workspace 9 without interrupting typing.
 hl.window_rule({
-    name = "resolve-background-progress",
-    match = { class = "^resolve$", title = "^resolve$" },
+    name = "resolve-background-editing",
+    match = { class = "^resolve$" },
+    workspace = "9 silent",
     no_initial_focus = true,
+    focus_on_activate = false,
+    -- Background frame feedback works on an inactive workspace. Avoid hiding Resolve
+    -- behind another tab on an active workspace, where scripting can still stall.
+    render_unfocused = true,
+})
+
+-- Resolve can place its floating project picker across the monitor boundary.
+hl.window_rule({
+    name = "resolve-project-manager",
+    match = { class = "^resolve$", title = "^Project Manager$" },
+    center = true,
 })
 
 hl.curve("ease", {

@@ -76,4 +76,8 @@ in
     workstation
     laptop
   ];
+
+  "gemini-api-key.age".publicKeys = [
+    workstation
+  ];
 }

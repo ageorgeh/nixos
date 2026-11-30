@@ -9,6 +9,31 @@ let
   isLinux = pkgs.stdenv.isLinux;
   isDarwin = pkgs.stdenv.isDarwin;
 
+  # Official terminal client; the current nixpkgs LocalSend package ships only the desktop app.
+  localsendCli = pkgs.stdenvNoCC.mkDerivation {
+    pname = "localsend-cli";
+    version = "1.18.2";
+    src = pkgs.fetchurl {
+      url = "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-CLI-1.18.2-linux-x86-64.tar.gz";
+      hash = "sha256-9amG4LRwG5qv65dHIlovPjFOl6umGz3XydB2Im9RKwg=";
+    };
+    sourceRoot = ".";
+    nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+    buildInputs = [ pkgs.stdenv.cc.cc.lib ];
+    installPhase = ''
+      runHook preInstall
+      install -Dm755 localsend-cli "$out/bin/localsend-cli"
+      runHook postInstall
+    '';
+    meta = {
+      description = "Official LocalSend terminal client";
+      homepage = "https://localsend.org";
+      license = lib.licenses.asl20;
+      mainProgram = "localsend-cli";
+      platforms = [ "x86_64-linux" ];
+    };
+  };
+
   # Codex spawns MCP servers from temporary threads. Bubblewrap's parent-death
   # signal follows that thread; stdin EOF already handles normal MCP shutdown.
   resolveMcpFhs = pkgs.davinci-resolve-studio.override {
@@ -225,7 +250,16 @@ in
         gimp
         loupe
 
+        # DAW
+        reaper
+        surge-xt
+
+        # 3D
+        (if hostName == "workstation" then pkgsCuda.blender else blender)
+
         vlc
+
+        localsend
       ]
     )
     ++ lib.optionals isDarwin (
@@ -235,6 +269,7 @@ in
       ]
     )
     ++ lib.optionals (isLinux && hostName == "workstation") [
+      localsendCli
       pkgs.sccache
       pkgs.yt-dlp
     ];

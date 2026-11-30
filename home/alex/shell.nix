@@ -63,6 +63,7 @@ in
       export OPENROUTER_API_KEY="$(cat ${config.age.secrets.openrouter-key.path})"
       export TYPESAFE_API_KEY="$(cat ${config.age.secrets.typesafe-api-key.path})"
       export OPENAI_API_KEY="$(cat ${config.age.secrets.openai-key.path})"
+      export GEMINI_API_KEY="$(cat ${config.age.secrets.gemini-api-key.path})"
     '';
     # Open into fish if not already in fish
     # Cant put fish as login shell as it may cause issues https://nixos.wiki/wiki/Fish
@@ -99,6 +100,10 @@ in
       set -x OPENAI_API_KEY (cat ${
         lib.replaceStrings [ "\${XDG_RUNTIME_DIR}" ] [ "$XDG_RUNTIME_DIR" ]
           config.age.secrets.openai-key.path
+      })
+      set -x GEMINI_API_KEY (cat ${
+        lib.replaceStrings [ "\${XDG_RUNTIME_DIR}" ] [ "$XDG_RUNTIME_DIR" ]
+          config.age.secrets.gemini-api-key.path
       })
 
     '';

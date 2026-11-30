@@ -51,4 +51,9 @@ in
     file = secrets + "/openai-key.age";
     mode = "600";
   };
+
+  age.secrets.gemini-api-key = {
+    file = secrets + "/gemini-api-key.age";
+    mode = "600";
+  };
 }

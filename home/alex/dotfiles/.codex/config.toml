@@ -14,7 +14,7 @@ Explicit user instructions take precedence over skill guidance. If a skill would
 
 Keep final responses concise and direct. Use plain technical language and only as much formatting as improves readability.
 """
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 personality = 'pragmatic'
 sandbox_mode = 'danger-full-access'
@@ -125,28 +125,32 @@ enabled_tools = ["context", "run"]
 CMS_AGENT_EXECUTION = "1"
 
 [mcp_servers.node_repl]
+args = []
 command = "/nix/store/nifwninp1pcz7yvk6ss9m705dcxc3fsd-chatgpt-26.924.51851/lib/chatgpt/resources/cua_node/bin/node_repl"
-startup_timeout_sec = 120.0
+startup_timeout_sec = 120
 
 [mcp_servers.node_repl.env]
-BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab"
-BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.924.51851"
-BROWSER_USE_TINYSKY_ENABLED = "1"
-CODEX_CLI_PATH = "/nix/store/2vbxllv50w73f1h2pmzxh5yh2laan9p2-codex-0.158.0/bin/codex"
-CODEX_HOME = "/home/alex/.codex"
-NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
-NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
 NODE_REPL_NODE_MODULE_DIRS = "/nix/store/nifwninp1pcz7yvk6ss9m705dcxc3fsd-chatgpt-26.924.51851/lib/chatgpt/resources/cua_node/lib/node_modules"
 NODE_REPL_NODE_PATH = "/nix/store/m0256z6rrjwmvxkbymm7a28n0nw2zll9-nodejs-slim-24.21.0/bin/node"
 NODE_REPL_TRUSTED_CODE_PATHS = "/home/alex/.codex:/nix/store/nifwninp1pcz7yvk6ss9m705dcxc3fsd-chatgpt-26.924.51851/lib/chatgpt/resources/cua_node/lib/node_modules"
+CODEX_HOME = "/home/alex/.codex"
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab"
+BROWSER_USE_TINYSKY_ENABLED = "1"
+NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
+NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
+BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
+BROWSER_USE_CODEX_APP_VERSION = "26.924.51851"
 NODE_REPL_TRUSTED_SERVICES = '{"browser":"/home/alex/.codex/plugins/cache/openai-bundled/browser/26.924.51851/scripts/browser-service.mjs"}'
+CODEX_CLI_PATH = "/nix/store/2vbxllv50w73f1h2pmzxh5yh2laan9p2-codex-0.158.0/bin/codex"
 
 [mcp_servers.davinci_resolve]
 command = "davinci-resolve-mcp"
-args = []
 env_vars = ["DISPLAY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS", "XAUTHORITY"]
+
+[mcp_servers.chrome-devtools]
+command = "npx"
+args = ["-y", "chrome-devtools-mcp@latest", "--autoConnect"]
 
 # [mcp_servers.gortex]
 # args = ['mcp']
@@ -200,6 +204,9 @@ enabled = true
 enabled = true
 
 [plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."chrome@openai-bundled"]
 enabled = true
 
 [projects]
@@ -480,6 +487,21 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/home/alex/code/patriciaW"]
+trust_level = "trusted"
+
+[projects."/home/alex/code/diagNose"]
+trust_level = "trusted"
+
+[projects."/home/alex/code/beautyKrillion"]
+trust_level = "trusted"
+
+[projects."/home/alex/code/deepDiveDiva"]
+trust_level = "trusted"
+
+[projects."/home/alex/code/deepCutDiva"]
+trust_level = "trusted"
+
+[projects."/home/alex/code/geneticsTemplate"]
 trust_level = "trusted"
 
 [tui]

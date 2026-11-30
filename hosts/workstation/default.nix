@@ -160,6 +160,11 @@
     5201
   ];
   networking.firewall.trustedInterfaces = [ "docker0" ];
+  # LocalSend discovery and transfers on the home LAN Ethernet interface.
+  networking.firewall.interfaces.enp3s0 = {
+    allowedTCPPorts = [ 53317 ];
+    allowedUDPPorts = [ 53317 ];
+  };
 
   # nixos quirk with the ISP, higher or default mtu don't work
   networking.interfaces.enp3s0.mtu = 1480;
