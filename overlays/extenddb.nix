@@ -14,5 +14,6 @@ final: prev: {
       perl
       pkg-config
     ];
+    buildInputs = [ prev.sqlite ];
   };
 }

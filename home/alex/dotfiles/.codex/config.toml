@@ -126,23 +126,25 @@ CMS_AGENT_EXECUTION = "1"
 
 [mcp_servers.node_repl]
 args = []
-command = "/nix/store/nifwninp1pcz7yvk6ss9m705dcxc3fsd-chatgpt-26.924.51851/lib/chatgpt/resources/cua_node/bin/node_repl"
+command = "/nix/store/b66f7i92m1iy2vd46wpnx2n1aj8airj7-chatgpt-26.1120.50957/lib/chatgpt/resources/cua_node/bin/node_repl"
+env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY", "CODEX_APP_RUNTIME_CLI_PATH"]
 startup_timeout_sec = 120
 
 [mcp_servers.node_repl.env]
 NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
-NODE_REPL_NODE_MODULE_DIRS = "/nix/store/nifwninp1pcz7yvk6ss9m705dcxc3fsd-chatgpt-26.924.51851/lib/chatgpt/resources/cua_node/lib/node_modules"
-NODE_REPL_NODE_PATH = "/nix/store/m0256z6rrjwmvxkbymm7a28n0nw2zll9-nodejs-slim-24.21.0/bin/node"
-NODE_REPL_TRUSTED_CODE_PATHS = "/home/alex/.codex:/nix/store/nifwninp1pcz7yvk6ss9m705dcxc3fsd-chatgpt-26.924.51851/lib/chatgpt/resources/cua_node/lib/node_modules"
+NODE_REPL_NODE_MODULE_DIRS = "/nix/store/b66f7i92m1iy2vd46wpnx2n1aj8airj7-chatgpt-26.1120.50957/lib/chatgpt/resources/cua_node/lib/node_modules"
+NODE_REPL_NODE_PATH = "/nix/store/c3whhi07xzraxd4xz0q9ac8f0krcnda1-nodejs-slim-24.22.3/bin/node"
+NODE_REPL_TRUSTED_CODE_PATHS = "/home/alex/.codex:/nix/store/b66f7i92m1iy2vd46wpnx2n1aj8airj7-chatgpt-26.1120.50957/lib/chatgpt/resources/cua_node/lib/node_modules"
 CODEX_HOME = "/home/alex/.codex"
-BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab"
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab,mcpapps"
 BROWSER_USE_TINYSKY_ENABLED = "1"
 NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.924.51851"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/home/alex/.codex/plugins/cache/openai-bundled/browser/26.924.51851/scripts/browser-service.mjs"}'
-CODEX_CLI_PATH = "/nix/store/2vbxllv50w73f1h2pmzxh5yh2laan9p2-codex-0.158.0/bin/codex"
+BROWSER_USE_CODEX_APP_VERSION = "26.1120.50957"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/home/alex/.codex/plugins/cache/openai-bundled/browser/26.1120.50957/scripts/browser-service.mjs"}'
+CODEX_CLI_PATH = "/nix/store/n4sbiqjcfq61y7jws8bq7k3bg4fmxcj8-codex-0.172.0/bin/codex"
+NODE_REPL_LAZY_TRUSTED_WORKER = "0"
 
 [mcp_servers.davinci_resolve]
 command = "davinci-resolve-mcp"
@@ -518,6 +520,7 @@ followUpQueueMode = "steer"
 conversationDetailMode = "STEPS_PROSE"
 ambient-suggestions-enabled = true
 show-context-window-usage = true
+appearanceTheme = "dark"
 
 [marketplaces.openai-bundled]
 source_type = "local"

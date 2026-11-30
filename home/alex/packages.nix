@@ -1,7 +1,6 @@
 {
   pkgs,
   lib,
-  inputs,
   hostName ? "",
   ...
 }:
@@ -43,11 +42,6 @@ let
     exec ${lib.getExe resolveMcpFhs} \
       ${pkgs.davinci-resolve-studio.davinci}/bin/ResolveMCP "$@"
   '';
-
-  chatgptPkgs = import inputs.chatgpt-nixpkgs {
-    system = pkgs.stdenv.hostPlatform.system;
-    config.allowUnfree = true;
-  };
 in
 {
   home.packages =
@@ -170,7 +164,7 @@ in
     ++ lib.optionals isLinux (
       with pkgs;
       [
-        chatgptPkgs.chatgpt
+        chatgpt
         gortex
         resolveMcp
 

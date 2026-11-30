@@ -3,7 +3,7 @@ export type HyprScalar = string | number;
 export type MatchPattern = RegExp | string;
 
 export interface HyprWorkspaceRef {
-  id: number;
+  id: number | null;
   name: string;
 }
 
@@ -21,8 +21,8 @@ export interface HyprMonitor {
   refreshRate: number;
   x: number;
   y: number;
-  activeWorkspace: HyprWorkspaceRef;
-  specialWorkspace: HyprWorkspaceRef;
+  activeWorkspace: HyprWorkspaceRef | null;
+  specialWorkspace: HyprWorkspaceRef | null;
   reserved: [number, number, number, number];
   scale: number;
   transform: number;
@@ -52,7 +52,7 @@ export interface HyprClient {
   hidden: boolean;
   at: [number, number];
   size: [number, number];
-  workspace: HyprWorkspaceRef;
+  workspace: HyprWorkspaceRef | null;
   floating: boolean;
   monitor: number;
   class: string;
@@ -76,9 +76,7 @@ export interface HyprClient {
   stableId: string;
 }
 
-export interface HyprWorkspace {
-  id: number;
-  name: string;
+export interface HyprWorkspace extends HyprWorkspaceRef {
   monitor: string;
   monitorID: number;
   windows: number;

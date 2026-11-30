@@ -19,7 +19,7 @@ let
                 src = args.src.overrideAttrs {
                   VERSION = version;
                   # Recursive (NAR) hash of Blackmagic's Linux Studio ZIP.
-                  outputHash = "sha256-4B3PzeAns3RYch0M7VdgDPdbnIjKVCHwYj0K692qajs=";
+                  outputHash = "sha256-t4vrDa2LmDoBd0NVV+jQkg68X9KmQbuUXquRgjVLYGM=";
                 };
                 # Upstream uses a recursive attrset, so installPhase captured its version.
                 installPhase = prev.lib.replaceStrings [ args.version ] [ version ] args.installPhase;

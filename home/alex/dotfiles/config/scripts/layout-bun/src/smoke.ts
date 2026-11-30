@@ -47,6 +47,7 @@ async function main(): Promise<void> {
   try {
     const monitors = await hypr.monitors();
     const clients = await hypr.clients();
+    const allClients = await hypr.clients({ all: true });
     const activeWindow = await hypr.activeWindow();
     const workspaces = await hypr.workspaces();
 
@@ -74,6 +75,7 @@ async function main(): Promise<void> {
           monitorCount: monitors.length,
           monitorNames: monitors.map((monitor) => monitor.name),
           clientCount: clients.length,
+          allClientCount: allClients.length,
           activeWindow: activeWindow
             ? {
                 address: activeWindow.address,

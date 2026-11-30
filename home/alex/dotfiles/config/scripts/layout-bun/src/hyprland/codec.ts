@@ -83,13 +83,30 @@ function asNullableStringArray(value: unknown, path: string): string[] | null {
   return asStringArray(value, path);
 }
 
-function decodeWorkspaceRef(value: unknown, path: string): HyprWorkspaceRef {
-  const object = asObject(value, path);
-
+function decodeWorkspaceIdentity(object: JsonObject, path: string): HyprWorkspaceRef {
   return {
-    id: asNumber(object.id, `${path}.id`),
+    // Since Hyprland 0.57, named workspaces have an address but no numeric ID.
+    id: object.id === undefined && typeof object.address === "string" && object.address !== ""
+      ? null
+      : asNumber(object.id, `${path}.id`),
     name: asString(object.name, `${path}.name`),
   };
+}
+
+function decodeWorkspaceRef(value: unknown, path: string): HyprWorkspaceRef | null {
+  const object = asObject(value, path);
+
+  // Hyprland 0.57 omits the ID when no workspace is assigned.
+  if (
+    object.id === undefined &&
+    object.address === "" &&
+    object.type === "" &&
+    object.name === ""
+  ) {
+    return null;
+  }
+
+  return decodeWorkspaceIdentity(object, path);
 }
 
 function decodeClient(value: unknown, path: string): HyprClient {
@@ -179,8 +196,7 @@ function decodeWorkspace(value: unknown, path: string): HyprWorkspace {
   const object = asObject(value, path);
 
   return {
-    id: asNumber(object.id, `${path}.id`),
-    name: asString(object.name, `${path}.name`),
+    ...decodeWorkspaceIdentity(object, path),
     monitor: asString(object.monitor, `${path}.monitor`),
     monitorID: asNumber(object.monitorID, `${path}.monitorID`),
     windows: asNumber(object.windows, `${path}.windows`),
