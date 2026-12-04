@@ -119,7 +119,7 @@ cwd = "/home/alex/code/distill"
 required = true
 startup_timeout_sec = 30.0
 tool_timeout_sec = 240.0
-enabled_tools = ["context", "run"]
+enabled_tools = ["run"]
 
 [mcp_servers.distill.env]
 CMS_AGENT_EXECUTION = "1"
@@ -154,15 +154,6 @@ env_vars = ["DISPLAY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_A
 command = "npx"
 args = ["-y", "chrome-devtools-mcp@latest", "--autoConnect"]
 
-# [mcp_servers.gortex]
-# args = ['mcp']
-# command = '/home/alex/.local/bin/gortex'
-# startup_timeout_sec = 90
-# env_vars = ["XDG_RUNTIME_DIR"]
-
-# [mcp_servers.gortex.env]
-# GORTEX_INDEX_WORKERS = '8'
-
 [memories]
 generate_memories = false
 use_memories = false
@@ -177,6 +168,9 @@ enabled = false
 
 [plugins.'figma@openai-curated-remote']
 enabled = false
+
+[plugins.'svg-3d-design@openai-curated-remote']
+enabled = true
 
 [plugins.'github@openai-curated']
 enabled = false

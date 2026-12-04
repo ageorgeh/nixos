@@ -5,6 +5,19 @@
   ...
 }:
 
+let
+  # Gortex discovers the native TypeScript LSP under the name tsgo.
+  gortexTsgo = pkgs.writeShellScriptBin "tsgo" ''
+    exec ${lib.getExe pkgs.tsrs} "$@"
+  '';
+  gortexDaemon = pkgs.writeShellApplication {
+    name = "gortex-daemon";
+    runtimeInputs = [ gortexTsgo ];
+    text = ''
+      exec ${lib.getExe pkgs.gortex} daemon start
+    '';
+  };
+in
 {
   systemd.user.services = lib.mkIf pkgs.stdenv.isLinux {
     # Google drive
@@ -72,6 +85,7 @@
       };
     };
 
+    # Keep the unit available for an explicit start.
     "com.zzet.gortex" = {
       Unit = {
         Description = "Gortex code intelligence daemon";
@@ -81,13 +95,14 @@
 
       Service = {
         Type = "simple";
-        ExecStart = "${pkgs.gortex}/bin/gortex daemon start";
+        ExecStart = lib.getExe gortexDaemon;
+        # Keep using the existing repo registry and index under ~/.gortex.
+        UnsetEnvironment = [
+          "XDG_CONFIG_HOME"
+          "XDG_DATA_HOME"
+        ];
         Restart = "on-failure";
         RestartSec = 2;
-      };
-
-      Install = {
-        WantedBy = [ "default.target" ];
       };
     };
 

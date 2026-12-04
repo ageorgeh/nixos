@@ -83,7 +83,7 @@
     withRuby = false;
     sideloadInitLua = true;
     # extraLuaPackages = ps: [ ps.magick ];
-    # extraPackages = [ pkgs.imagemagick ];
+    extraPackages = lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.tsrs) pkgs.tsrs;
   };
 
   # OBS

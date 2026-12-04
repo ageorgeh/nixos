@@ -6,16 +6,7 @@ Prefix every shell command with `rtk` it simply makes the output consume less to
 
 Use direct targeted reads when the implementation is already localized to a known owner and adjacent tests.
 
-Treat work as broad when the implementation owner is unclear, it crosses modules or architectural layers, or it requires tracing callers, usages, dependencies, or related tests. Named files, functions, tests, errors, or local behaviours alone do not make a task narrow.
-
-For broad work:
-
-1. Read and understand the authoritative task, specification, review finding, backlog entry, or merge request yourself.
-2. Before broad source, caller, test, or documentation discovery, call `distill.context` once with `action: "gather"`, a complete objective, and useful task IDs, symbols, paths, branches, or issue references.
-3. Use `inlineEvidence` only for evidence that exists solely in the user prompt.
-4. Treat returned exact source and completed searches as already read. Make only targeted follow-up reads for specific context still required to edit or reason correctly.
-
-Do not repeat completed searches, broadly reread source already returned by Distill, or call `distill.context` again for the same objective.
+For work that crosses modules or has an unclear owner, read the authoritative task or specification first. Use targeted searches to locate the owning code and trace relevant callers, dependencies, and tests.
 
 ## Command output
 
@@ -43,15 +34,3 @@ For commands expected to exceed 30 seconds:
 - Poll only with empty input and `yield_time_ms: 300000`.
 - Do not restart a quiet command.
 - Do not provide routine polling updates.
-
-## Optional Gortex
-
-Use the `rtk gortex` CLI when graph relationships can answer a genuinely unresolved repository question more efficiently than ordinary search. It is optional; prefer normal tools for known-file reads, exact searches, edits, and diffs.
-
-Useful forms:
-
-- `rtk gortex explore "<task>" --index "$PWD" --format toon --max-symbols 12 --no-progress`
-- `rtk gortex query symbol "<name>" --index "$PWD" --format text --limit 10`
-- `rtk gortex query callers|calls|usages|deps|dependents|implementations "<symbol-id>" --index "$PWD" --format text --limit 30`
-
-If Gortex is unavailable or the repository is untracked, fall back immediately to normal repository tools. Do not start, restart, track, or reconfigure Gortex automatically.

@@ -86,6 +86,9 @@ vim.lsp.config("svelte", {
 --
 
 -- https://github.com/neovim/nvim-lspconfig/blob/master/lsp/tsc.lua
+if vim.fn.executable("tsrs") == 1 then
+	vim.lsp.config("tsc", { cmd = { "tsrs", "--lsp", "--stdio" } })
+end
 vim.lsp.enable("tsc")
 
 -- vim.lsp.enable("ts_ls")
