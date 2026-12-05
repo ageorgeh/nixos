@@ -215,57 +215,6 @@ in
   #   };
   # };
 
-  services.renovate = {
-    enable = true;
-
-    # Manually: sudo systemctl start renovate.service
-    # Watch: journalctl -u renovate.service -f
-
-    # Media host is already Australia/Melbourne.
-    schedule = "*-*-* 07:00:00";
-
-    credentials = {
-      RENOVATE_TOKEN = config.age.secrets."github-withtabstop-renovate-token".path;
-    };
-
-    runtimePackages = with pkgs; [
-      nodejs_24
-      pnpm
-      bashInteractive
-      coreutils
-      # CMS post-upgrade builds Typst; pnpm provisions its pinned Rust toolchain.
-      wasm-bindgen-cli
-      stdenv.cc
-      stdenv.cc.bintools
-      gnumake
-    ];
-
-    environment = {
-      LOG_LEVEL = "info";
-    };
-
-    settings = {
-      platform = "github";
-
-      repositories = [
-        "withtabstop/cms"
-      ];
-
-      binarySource = "global";
-      repositoryCache = "enabled";
-
-      allowedCommands = [
-        "^pnpm run renovate:post-upgrade$"
-      ];
-
-      # First-run testing only.
-      # dryRun = "full";
-    };
-  };
-
-  systemd.timers.renovate.timerConfig.Persistent = true;
-  systemd.services.renovate.serviceConfig.ExecPaths = [
-    "/var/cache/renovate"
-    "/var/lib/renovate"
-  ];
+  # CMS dependency updates run in GitHub Actions.
+  services.renovate.enable = false;
 }

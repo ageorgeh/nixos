@@ -8,6 +8,10 @@ Use direct targeted reads when the implementation is already localized to a know
 
 For work that crosses modules or has an unclear owner, read the authoritative task or specification first. Use targeted searches to locate the owning code and trace relevant callers, dependencies, and tests.
 
+## Git worktrees
+
+Reuse existing worktrees when switching branches. For every additional checkout of a repository already on this machine, use `git worktree add`.
+
 ## Command output
 
 Use `distill.run` for tests, builds, lint, formatting, type checks, logs, or mechanical searches whose output may be large, noisy, or empty. Use native tools when exact source or diff text is required. Do not pipe command output into Distill.
