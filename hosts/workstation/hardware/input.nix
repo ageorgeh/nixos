@@ -1,6 +1,12 @@
 { ... }:
 
 {
+  # Razer DeathAdder Chroma pointer interface: use the Forward thumb button as middle click.
+  services.udev.extraHwdb = ''
+    evdev:input:b0003v1532p0043e*-*k110,111,112,*
+     KEYBOARD_KEY_90005=btn_middle
+  '';
+
   # https://search.nixos.org/options?channel=unstable&show=services.kanata.package&from=0&size=50&sort=relevance&type=packages&query=services.kanata
   services.kanata = {
     enable = true;

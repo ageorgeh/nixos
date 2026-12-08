@@ -53,7 +53,7 @@ function defineLayout(monitors: MonitorLayout): LayoutConfig {
 
 const kitty_cms = app({
   id: "kitty-cms",
-  command: "kitty --class kitty-cms --directory /home/alex/code/cms",
+  command: "kitty --class kitty-cms --directory /home/alex/code/cms/work-1",
   match: {
     class: /^kitty-cms$/,
   },
@@ -70,7 +70,7 @@ const kitty_achdNz = app({
 const kitty_cmsWrapper = app({
   id: "kitty-cms-wrapper",
   command:
-    "kitty --class kitty-cms-wrapper --directory /home/alex/code/cmsWrapper/cms",
+    "kitty --class kitty-cms-wrapper --directory /home/alex/code/cms/work-3",
   match: {
     class: /^kitty-cms-wrapper$/,
   },
@@ -78,7 +78,8 @@ const kitty_cmsWrapper = app({
 
 const kitty_cmsCodex = app({
   id: "kitty-cms-codex",
-  command: "kitty --class kitty-cms-codex --directory /home/alex/code/cms-codex",
+  command:
+    "kitty --class kitty-cms-codex --directory /home/alex/code/cms/work-2",
   match: {
     class: /^kitty-cms-codex$/,
   },
