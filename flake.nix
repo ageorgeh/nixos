@@ -14,6 +14,7 @@
       url = "github:LnL7/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    mac-app-util.url = "github:hraban/mac-app-util/2603ac444e3fbbec8e5baeb9c12b9730be2435ff";
     nix-homebrew = {
       url = "github:zhaofengli-wip/nix-homebrew";
     };
@@ -192,6 +193,10 @@
         };
       };
 
+      devShells = nixpkgs.lib.genAttrs [ localSystem "aarch64-darwin" ] (system: {
+        python = import ./shells/python.nix { pkgs = mkPkgs system; };
+      });
+
       nixosConfigurations = {
         workstation = mkHost {
           hostName = "workstation";
@@ -224,18 +229,15 @@
             ./hosts/laptop/default.nix
           ];
         };
-
-        homeConfigurations = {
-          alex-darwin = home-manager.lib.homeManagerConfiguration {
-            pkgs = mkPkgs "aarch64-darwin";
-            extraSpecialArgs = {
-              inherit inputs;
-              hostName = "laptop";
-            };
-            modules = [ ./home/alex/default.nix ];
-          };
-        };
       };
 
+      homeConfigurations.alex-darwin = home-manager.lib.homeManagerConfiguration {
+        pkgs = mkPkgs "aarch64-darwin";
+        extraSpecialArgs = {
+          inherit inputs;
+          hostName = "laptop";
+        };
+        modules = [ ./home/alex/default.nix ];
+      };
     };
 }

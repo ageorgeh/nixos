@@ -1,10 +1,12 @@
 {
+  config,
   inputs,
   pkgs,
   ...
 }:
 let
   user = "alex";
+  homeDir = config.users.users.${user}.home;
   secrets = inputs.self + "/secrets";
 in
 {
@@ -14,6 +16,52 @@ in
     ./users.nix
     # ./dock.nix
   ];
+
+  homebrew = {
+    enable = true;
+    casks = [
+      "docker-desktop"
+      "eddie"
+      "figma"
+      "fl-studio"
+      "gimp"
+      "google-drive"
+      "karabiner-elements"
+      "malwarebytes"
+      "microsoft-excel"
+      "microsoft-powerpoint"
+      "microsoft-teams"
+      "microsoft-word"
+      "monitorcontrol"
+      "netspot"
+      "playcover-community"
+      "steam"
+      "tidal"
+      "tor-browser"
+      "tradingview"
+      "unnaturalscrollwheels"
+      "wireshark-app"
+      "zoom"
+    ];
+  };
+
+  programs.mas = {
+    enable = true;
+    update = false;
+    packages = {
+      "AdBlock Pro for Safari" = 1018301773;
+      # Keep the App Store IDs for the installed iWork 14.5 apps.
+      Keynote = 409183694;
+      Numbers = 409203825;
+      Pages = 409201541;
+      "Mail+ for Gmail" = 1216244845;
+      "Microsoft Outlook" = 985367838;
+      OneDrive = 823766827;
+      "Unzip - RAR ZIP 7Z Unarchiver" = 1537056818;
+      WhatsApp = 310633997;
+      Xcode = 497799835;
+    };
+  };
 
   nix = {
     enable = true;
@@ -25,21 +73,15 @@ in
       ];
       substituters = [
         "https://cache.nixos.org"
-        # "https://hyprland.cachix.org"
         "https://nix-community.cachix.org"
-        "https://cache.nixos-cuda.org"
       ];
       trusted-substituters = [
         "https://cache.nixos.org"
-        # "https://hyprland.cachix.org"
         "https://nix-community.cachix.org"
-        "https://cache.nixos-cuda.org"
       ];
       trusted-public-keys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-        # "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-        "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
       ];
       experimental-features = [
         "nix-command"
@@ -75,15 +117,15 @@ in
   # };
 
   environment.shellAliases = {
-    # sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake /Users/alex/code/nixos-config#laptop -L --show-trace -v
-    # sudo darwin-rebuild switch --flake ~/code/nixos-config#laptop -L --show-trace -v
-    nixos-build = "sudo darwin-rebuild switch --flake ~/code/nixos-config#laptop";
+    nixos-build = "sudo darwin-rebuild switch --flake ~/nixos-config#laptop";
   };
 
   # Secrets
   # age.identityPaths = [
   #   "${ssh}/id_ed25519_agenix"
   # ];
+
+  security.pam.services.sudo_local.touchIdAuth = true;
 
   system = {
     checks.verifyNixPath = false;
@@ -117,21 +159,48 @@ in
         launchanim = true;
         mouse-over-hilite-stack = true;
         orientation = "left";
-        tilesize = 48;
+        tilesize = 36;
+        mru-spaces = false;
+        persistent-apps = [
+          "/System/Applications/Apps.app"
+          "${homeDir}/Applications/Home Manager Trampolines/Firefox.app"
+          "${homeDir}/Applications/Home Manager Trampolines/kitty.app"
+          "/Applications/ChatGPT.app"
+          "/System/Applications/Calendar.app"
+          "/System/Applications/Notes.app"
+          "/System/Applications/System Settings.app"
+        ];
+        persistent-others = [
+          {
+            folder = {
+              path = "${homeDir}/Downloads";
+              arrangement = "date-added";
+              displayas = "stack";
+              showas = "grid";
+            };
+          }
+        ];
       };
       finder = {
         _FXShowPosixPathInTitle = false;
         FXPreferredViewStyle = "Nlsv";
+        FXDefaultSearchScope = "SCcf";
+        NewWindowTarget = "Other";
+        NewWindowTargetPath = "file://${homeDir}/code/";
+        ShowPathbar = true;
+        ShowStatusBar = true;
         AppleShowAllExtensions = true;
+      };
+      controlcenter.BatteryShowPercentage = true;
+      menuExtraClock.Show24Hour = true;
+      screencapture = {
+        location = "${homeDir}/Pictures/Screenshots";
+        target = "file";
       };
       trackpad = {
         Clicking = true;
         TrackpadThreeFingerDrag = false;
       };
-    };
-    keyboard = {
-      enableKeyMapping = true;
-      remapCapsLockToControl = true;
     };
   };
 

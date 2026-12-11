@@ -90,6 +90,25 @@ nixos-config/
 
 ## Manual steps
 
+### Mac laptop
+
+The [laptop config](hosts/laptop/default.nix) declares Homebrew casks and App Store apps. The casks include Teams, Zoom, Steam, PlayCover, MonitorControl, and UnnaturalScrollWheels. Home Manager installs the Nix packages and links user configuration.
+
+| Installation | How it is maintained |
+| --- | --- |
+| Codex desktop | OpenAI’s installer and app updates. Home Manager links the Mac Codex configuration. |
+| Logic Pro | Existing Mac App Store installation, intentionally left outside `programs.mas`. |
+| Distill | Run `pnpm run install:local` in `~/code/distill` to build the local checkout and install its CLI through pnpm. |
+| Apple platform components | Apple provides macOS, Safari, Command Line Tools, and optional Xcode platforms. The Xcode app itself is declared by `programs.mas`. |
+| Hardware, media, and audio plug-ins | Vendor installs include DisplayLink Manager, Audient iD, the Akai MPK utilities, Blackmagic Proxy Generator and RAW utilities, Arturia Software Center, Melodyne, Plugin Alliance Installation Manager, and audio plug-ins. Use the vendor’s tools for licensing and updates. |
+
+Account sign-ins, licences, privacy permissions, and system-extension approvals are handled in macOS or the app.
+Steam manages its own client updates and game library.
+
+#### Updates
+
+Keep the laptop on current stable releases. Review flake input updates, build the laptop config, and apply it with `nixos-build`. The switch installs missing Homebrew casks with `brew bundle --no-upgrade`. Upgrade existing casks deliberately from the applied catalog. Use the App Store and vendor updaters for the manual installs listed above.
+
 ### [Google Drive sync](./extras/googleDrive.md)
 
 ### Floccus

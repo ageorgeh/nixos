@@ -1,3 +1,6 @@
+# Codex configuration for Linux.
+# Mirror changes meant for both platforms in config.macos.toml.
+
 approval_policy = 'never'
 background_terminal_max_timeout = 300000
 default_permissions = ':danger-full-access'
@@ -115,7 +118,6 @@ CONTEXT7_API_KEY = "CONTEXT7_API_KEY"
 command = "distill"
 args = ["mcp"]
 env_vars = ["XDG_RUNTIME_DIR", "TYPESAFE_API_KEY"]
-cwd = "/home/alex/code/distill"
 required = true
 startup_timeout_sec = 30.0
 tool_timeout_sec = 240.0
