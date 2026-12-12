@@ -33,7 +33,7 @@
   # since Chrome on Linux does not load per-user external extensions.
   programs.google-chrome = {
     enable = true;
-    commandLineArgs = [ "--ozone-platform=x11" ];
+    commandLineArgs = lib.optionals pkgs.stdenv.hostPlatform.isLinux [ "--ozone-platform=x11" ];
   };
 
   # vscode
@@ -83,7 +83,9 @@
     withRuby = false;
     sideloadInitLua = true;
     # extraLuaPackages = ps: [ ps.magick ];
-    extraPackages = lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.tsrs) pkgs.tsrs;
+    extraPackages = lib.optional (
+      pkgs ? tsrs && lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.tsrs
+    ) pkgs.tsrs;
   };
 
   # OBS

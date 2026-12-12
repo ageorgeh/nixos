@@ -6,21 +6,35 @@
 }:
 
 let
-  isLinux = pkgs.stdenv.isLinux;
-  isDarwin = pkgs.stdenv.isDarwin;
+  inherit (pkgs.stdenv.hostPlatform) isLinux isDarwin;
 in
 {
   home.sessionPath = [ "${config.home.homeDirectory}/.local/bin" ];
 
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+    profileExtra = lib.mkIf isDarwin ''
+      typeset -U path
+      path=("${config.home.profileDirectory}/bin" "''${path[@]}")
+    '';
+  };
   programs.fzf.enable = true;
 
+  programs.direnv = lib.mkIf isDarwin {
+    enable = true;
+    enableZshIntegration = true;
+    enableBashIntegration = true;
+    enableFishIntegration = true;
+    nix-direnv.enable = true;
+  };
+
   home.shellAliases = {
-    home-build = "home-manager switch --flake ~/nixos-config#alex";
     tmux-source = "tmux source-file ~/.tmux.conf";
     nvim = "~/scripts/nvim-listen.sh";
   }
   // lib.optionalAttrs isLinux {
+    home-build = "home-manager switch --flake ~/nixos-config#alex";
+
     # nixos
 
     # updates
@@ -45,7 +59,7 @@ in
     code = "code --use-angle=vulkan";
   }
   // lib.optionalAttrs isDarwin {
-
+    home-build = "sudo darwin-rebuild switch --flake ~/nixos-config#laptop";
   };
 
   # Delete unreachable store paths: sudo nix-collect-garbage -d
@@ -57,17 +71,21 @@ in
   programs.bash = {
     enable = true;
     bashrcExtra = ''
-      eval "$(direnv hook bash)"
+      ${lib.optionalString isLinux ''eval "$(direnv hook bash)"''}
       export NPM_ACCESS_TOKEN="$(cat ${config.age.secrets.npm-access-key.path})"
       export CONTEXT7_API_KEY="$(cat ${config.age.secrets.context7-key.path})"
       export OPENROUTER_API_KEY="$(cat ${config.age.secrets.openrouter-key.path})"
       export TYPESAFE_API_KEY="$(cat ${config.age.secrets.typesafe-api-key.path})"
-      export OPENAI_API_KEY="$(cat ${config.age.secrets.openai-key.path})"
-      export GEMINI_API_KEY="$(cat ${config.age.secrets.gemini-api-key.path})"
+      ${lib.optionalString config.age.secrets.openai-key.enable ''
+        export OPENAI_API_KEY="$(cat ${config.age.secrets.openai-key.path})"
+      ''}
+      ${lib.optionalString config.age.secrets.gemini-api-key.enable ''
+        export GEMINI_API_KEY="$(cat ${config.age.secrets.gemini-api-key.path})"
+      ''}
     '';
     # Open into fish if not already in fish
     # Cant put fish as login shell as it may cause issues https://nixos.wiki/wiki/Fish
-    initExtra = ''
+    initExtra = lib.mkIf isLinux ''
       if [[ $(${pkgs.procps}/bin/ps --no-header --pid=$PPID --format=comm) != "fish" && -z ''${BASH_EXECUTION_STRING} ]]
       then
         shopt -q login_shell && LOGIN_OPTION='--login' || LOGIN_OPTION=""
@@ -80,7 +98,7 @@ in
     enable = true;
 
     interactiveShellInit = ''
-      direnv hook fish | source
+      ${lib.optionalString isLinux "direnv hook fish | source"}
       set -x NPM_ACCESS_TOKEN (cat ${
         lib.replaceStrings [ "\${XDG_RUNTIME_DIR}" ] [ "$XDG_RUNTIME_DIR" ]
           config.age.secrets.npm-access-key.path
@@ -97,14 +115,18 @@ in
         lib.replaceStrings [ "\${XDG_RUNTIME_DIR}" ] [ "$XDG_RUNTIME_DIR" ]
           config.age.secrets.typesafe-api-key.path
       })
-      set -x OPENAI_API_KEY (cat ${
-        lib.replaceStrings [ "\${XDG_RUNTIME_DIR}" ] [ "$XDG_RUNTIME_DIR" ]
-          config.age.secrets.openai-key.path
-      })
-      set -x GEMINI_API_KEY (cat ${
-        lib.replaceStrings [ "\${XDG_RUNTIME_DIR}" ] [ "$XDG_RUNTIME_DIR" ]
-          config.age.secrets.gemini-api-key.path
-      })
+      ${lib.optionalString config.age.secrets.openai-key.enable ''
+        set -x OPENAI_API_KEY (cat ${
+          lib.replaceStrings [ "\${XDG_RUNTIME_DIR}" ] [ "$XDG_RUNTIME_DIR" ]
+            config.age.secrets.openai-key.path
+        })
+      ''}
+      ${lib.optionalString config.age.secrets.gemini-api-key.enable ''
+        set -x GEMINI_API_KEY (cat ${
+          lib.replaceStrings [ "\${XDG_RUNTIME_DIR}" ] [ "$XDG_RUNTIME_DIR" ]
+            config.age.secrets.gemini-api-key.path
+        })
+      ''}
 
     '';
   };

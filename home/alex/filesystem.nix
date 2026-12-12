@@ -10,10 +10,22 @@ let
   mkSymlinkAttrs = inputs.self.lib.mkSymlinkAttrs {
     inherit pkgs;
     context = inputs.self;
-    runtimeRoot = if pkgs.stdenv.isDarwin then "/Users/alex/code" else "/home/alex" + "/nixos-config";
+    runtimeRoot = "${config.home.homeDirectory}/nixos-config";
     hm = config.lib; # same as: inputs.home-manager.lib.hm;
   };
-  isDarwin = pkgs.stdenv.isDarwin;
+  isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
+  linuxDotfiles = [
+    ".config/Code/code-flags.conf"
+    ".config/code-flags.conf"
+    ".config/hypr"
+    ".config/mako"
+    ".config/scripts/layout-bun"
+    ".config/scripts/quicksettings.sh"
+    ".config/tofi"
+    ".config/uwsm"
+    ".config/waybar"
+  ];
+  isLinuxDotfile = name: lib.any (path: name == path || lib.hasPrefix "${path}/" name) linuxDotfiles;
 in
 {
   # Directory structure
@@ -65,28 +77,24 @@ in
   // lib.optionalAttrs isDarwin {
     # macOS standard font path
     "Library/Fonts/JetBrainsMono Nerd Font.ttf".source =
-      "${pkgs.nerd-fonts.jetbrains-mono}/share/fonts/truetype/NerdFonts/JetBrainsMonoNerdFont-Regular.ttf";
+      "${pkgs.nerd-fonts.jetbrains-mono}/share/fonts/truetype/NerdFonts/JetBrainsMono/JetBrainsMonoNerdFont-Regular.ttf";
     # Also include for tofi
     ".local/share/fonts/NerdFonts/JetBrainsMono".source =
       "${pkgs.nerd-fonts.jetbrains-mono}/share/fonts/truetype/NerdFonts/JetBrainsMono";
 
   }
-  // (mkSymlinkAttrs {
+  // lib.optionalAttrs isDarwin (mkSymlinkAttrs {
+    # Karabiner watches the config directory for changes.
+    ".config/karabiner" = {
+      source = ../../hosts/laptop/karabiner;
+      outOfStoreSymlink = true;
+    };
+  })
+  // lib.filterAttrs (name: _: !isDarwin || !isLinuxDotfile name) (mkSymlinkAttrs {
     ".tmux.conf" = {
       source = ./dotfiles/.tmux.conf;
       outOfStoreSymlink = true;
     };
-    ".npmrc" = {
-      source = ./dotfiles/.npmrc;
-      outOfStoreSymlink = true;
-    };
-
-    ".codex" = {
-      source = ./dotfiles/.codex;
-      outOfStoreSymlink = true;
-      recursive = true;
-    };
-
     # ".agents" = {
     #   source = ./dotfiles/.agents;
     #   outOfStoreSymlink = true;
@@ -104,5 +112,21 @@ in
       outOfStoreSymlink = true;
       recursive = true;
     };
-  });
+  })
+  // builtins.removeAttrs (mkSymlinkAttrs {
+    ".codex" = {
+      source = ./dotfiles/.codex;
+      outOfStoreSymlink = true;
+      recursive = true;
+    };
+  }) [
+    ".codex/config.toml"
+    ".codex/config.macos.toml"
+  ]
+  // mkSymlinkAttrs {
+    ".codex/config.toml" = {
+      source = if isDarwin then ./dotfiles/.codex/config.macos.toml else ./dotfiles/.codex/config.toml;
+      outOfStoreSymlink = true;
+    };
+  };
 }

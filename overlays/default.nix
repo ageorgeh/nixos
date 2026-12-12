@@ -24,6 +24,6 @@ in
     // (awsSam final prev)
     // (extenddb final prev)
     // (gortex final prev)
-    // (davinciResolveStudio final prev)
-    // (openpencil final prev);
+    // (openpencil final prev)
+    // prev.lib.optionalAttrs prev.stdenv.hostPlatform.isLinux (davinciResolveStudio final prev);
 }

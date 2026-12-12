@@ -5,8 +5,7 @@
   ...
 }:
 let
-  isLinux = pkgs.stdenv.isLinux;
-  isDarwin = pkgs.stdenv.isDarwin;
+  inherit (pkgs.stdenv.hostPlatform) isLinux isDarwin;
 
   # Official terminal client; the current nixpkgs LocalSend package ships only the desktop app.
   localsendCli = pkgs.stdenvNoCC.mkDerivation {
@@ -76,7 +75,6 @@ in
       lua
       # playwright-test
       # playwright-driver.browsers
-      direnv
       gh
 
       # Formatters
@@ -122,6 +120,7 @@ in
       tree
       util-linux # System utils
       ncdu # sudo ncdu --exclude /home/alex/Drive /
+      dua
       cloc # Count lines of code
 
       lynx # Used by nvim plugs
@@ -132,7 +131,6 @@ in
       kitty # Terminal emulator
       tmux # Terminal multiplexer
       webfontkitgenerator # Generating fonts
-      davinci-resolve-studio
       ffmpeg
 
       #
@@ -166,7 +164,9 @@ in
       [
         chatgpt
         gortex
+        davinci-resolve-studio
         resolveMcp
+        direnv
 
         # Google drive
         rclone
@@ -259,7 +259,11 @@ in
     ++ lib.optionals isDarwin (
       with pkgs;
       [
+        ghostscript
         vlc-bin
+        python314
+        tiddl
+        uv
       ]
     )
     ++ lib.optionals (isLinux && hostName == "workstation") [

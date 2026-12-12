@@ -1,0 +1,197 @@
+# Codex configuration for macOS.
+# Mirror changes meant for both platforms in config.toml.
+
+notify = ["/Users/alex/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
+approval_policy = 'never'
+background_terminal_max_timeout = 300000
+default_permissions = ':danger-full-access'
+developer_instructions = """
+Work silently through routine reads, reasoning, Distill processing, builds, tests, and polling.
+
+Send an intermediary update only when blocked, when a failure changes the approach, or when a material finding changes direction. Keep it brief. Do not send routine command preambles or polling updates unless a command has been running for more than 5 minutes.
+
+Ask a focused question when a genuinely open product, design, architecture, or trade-off decision could materially change the result. Make routine implementation choices yourself.
+
+If subagents could materially improve quality, speed, or token usage, ask the user before delegating and briefly state what would be delegated. Do not delegate without approval.
+
+Explicit user instructions take precedence over skill guidance. If a skill would make you pause, request confirmation, leave requested work incomplete, or materially redirect the task, identify the exact SKILL.md and relevant rule.
+
+Keep final responses concise and direct. Use plain technical language and only as much formatting as improves readability.
+"""
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+personality = 'pragmatic'
+sandbox_mode = 'danger-full-access'
+service_tier = "default"
+tool_output_token_limit = 24000
+model_context_window = 500000
+
+# Mark agent shell commands so human-operated tools can reject accidental invocation.
+[shell_environment_policy.set]
+CMS_AGENT_EXECUTION = "1"
+
+[features]
+apps = false
+memories = false
+# context_management.experimental_mode = true
+js_repl = false
+
+[apps]
+[apps.connector_68df038e0ba48191908c8434991bbac2]
+enabled = false
+
+[apps.connector_76869538009648d5b282a4bb21c3d157]
+enabled = false
+
+[apps.figma]
+enabled = false
+
+[apps.gmail]
+enabled = false
+
+[apps.google_calendar]
+enabled = false
+
+[apps.google_drive]
+enabled = false
+
+
+# [features.code_mode]
+# direct_only_tool_namespaces = ['mcp__gortex', 'gortex']
+
+[history]
+persistence = 'none'
+
+[mcp_servers]
+
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"
+bearer_token_env_var = "CONTEXT7_API_KEY"
+startup_timeout_sec = 40.0
+tool_timeout_sec = 60.0
+
+[mcp_servers.context7.env_http_headers]
+CONTEXT7_API_KEY = "CONTEXT7_API_KEY"
+
+[mcp_servers.distill]
+command = "distill"
+args = ["mcp"]
+env_vars = ["XDG_RUNTIME_DIR", "TYPESAFE_API_KEY"]
+# Keep Codex usable before Distill is installed on this Mac.
+required = false
+startup_timeout_sec = 30.0
+tool_timeout_sec = 240.0
+enabled_tools = ["run"]
+
+[mcp_servers.distill.env]
+CMS_AGENT_EXECUTION = "1"
+
+[mcp_servers.node_repl]
+args = []
+command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
+env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY", "CODEX_APP_RUNTIME_CLI_PATH"]
+startup_timeout_sec = 120
+
+[mcp_servers.node_repl.env]
+NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
+NODE_REPL_NODE_MODULE_DIRS = "/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
+NODE_REPL_NODE_PATH = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node"
+NODE_REPL_TRUSTED_CODE_PATHS = "/Users/alex/.codex:/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
+CODEX_HOME = "/Users/alex/.codex"
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab,mcpapps"
+BROWSER_USE_TINYSKY_ENABLED = "1"
+NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
+NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
+NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
+BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
+BROWSER_USE_CODEX_APP_VERSION = "26.1209.21633"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/alex/.codex/plugins/cache/openai-bundled/browser/26.1209.21633/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+SKY_CUA_SERVICE_PATH = "/Users/alex/.codex/computer-use/Codex Computer Use.app"
+CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+NODE_REPL_LAZY_TRUSTED_WORKER = "0"
+
+[mcp_servers.chrome-devtools]
+command = "npx"
+args = ["-y", "chrome-devtools-mcp@latest", "--autoConnect"]
+
+[memories]
+generate_memories = false
+use_memories = false
+
+[notice]
+hide_full_access_warning = true
+hide_rate_limit_model_nudge = true
+
+[plugins]
+[plugins.'figma@openai-curated']
+enabled = false
+
+[plugins.'figma@openai-curated-remote']
+enabled = false
+
+[plugins.'svg-3d-design@openai-curated-remote']
+enabled = true
+
+[plugins.'github@openai-curated']
+enabled = false
+
+[plugins."codex-app-tools@openai-bundled"]
+enabled = true
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."unified-computer-use@openai-bundled"]
+enabled = true
+
+[plugins."computer-use@openai-bundled"]
+enabled = true
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."chrome@openai-bundled"]
+enabled = true
+
+[tui]
+screen_reader_detection_done = true
+
+[tui.model_availability_nux]
+"gpt-5.5" = 1
+"gpt-5.6-sol" = 4
+gpt-6-astra = 4
+"gpt-6.1-sol" = 4
+
+[desktop]
+followUpQueueMode = "steer"
+conversationDetailMode = "STEPS_PROSE"
+ambient-suggestions-enabled = true
+show-context-window-usage = true
+appearanceTheme = "dark"
+migratedFollowUpQueueToSteer = true
+
+[marketplaces.openai-bundled]
+source_type = "local"
+source = "/Users/alex/.codex/.tmp/bundled-marketplaces/openai-bundled"
+
+[marketplaces.openai-primary-runtime]
+source_type = "local"
+source = "/Users/alex/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
+
+[projects."/Users/alex/nixos-config"]
+trust_level = "trusted"
