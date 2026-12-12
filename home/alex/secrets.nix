@@ -63,4 +63,9 @@ in
     file = secrets + "/gemini-api-key.age";
     mode = "600";
   };
+
+  age.secrets.monid-api-key = {
+    file = secrets + "/monid-api-key.age";
+    mode = "600";
+  };
 }

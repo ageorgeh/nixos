@@ -76,6 +76,7 @@ in
       export CONTEXT7_API_KEY="$(cat ${config.age.secrets.context7-key.path})"
       export OPENROUTER_API_KEY="$(cat ${config.age.secrets.openrouter-key.path})"
       export TYPESAFE_API_KEY="$(cat ${config.age.secrets.typesafe-api-key.path})"
+      export MONID_API_KEY="$(cat ${config.age.secrets.monid-api-key.path})"
       ${lib.optionalString config.age.secrets.openai-key.enable ''
         export OPENAI_API_KEY="$(cat ${config.age.secrets.openai-key.path})"
       ''}
@@ -114,6 +115,10 @@ in
       set -x TYPESAFE_API_KEY (cat ${
         lib.replaceStrings [ "\${XDG_RUNTIME_DIR}" ] [ "$XDG_RUNTIME_DIR" ]
           config.age.secrets.typesafe-api-key.path
+      })
+      set -x MONID_API_KEY (cat ${
+        lib.replaceStrings [ "\${XDG_RUNTIME_DIR}" ] [ "$XDG_RUNTIME_DIR" ]
+          config.age.secrets.monid-api-key.path
       })
       ${lib.optionalString config.age.secrets.openai-key.enable ''
         set -x OPENAI_API_KEY (cat ${

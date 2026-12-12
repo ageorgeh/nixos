@@ -79,5 +79,11 @@ in
 
   "gemini-api-key.age".publicKeys = [
     workstation
+    laptop
+  ];
+
+  "monid-api-key.age".publicKeys = [
+    workstation
+    laptop
   ];
 }
