@@ -1,0 +1,9 @@
+{
+  "name": "openpencil-tools",
+  "version": "0.18.0",
+  "private": true,
+  "dependencies": {
+    "@open-pencil/cli": "0.18.0",
+    "@open-pencil/mcp": "0.18.0"
+  }
+}

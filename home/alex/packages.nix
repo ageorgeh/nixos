@@ -264,6 +264,8 @@ in
     )
     ++ lib.optionals (isLinux && hostName == "workstation") [
       localsendCli
+      pkgs.openpencil-desktop
+      pkgs.openpencil-tools
       pkgs.sccache
       pkgs.yt-dlp
     ];

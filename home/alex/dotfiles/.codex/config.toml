@@ -14,7 +14,7 @@ Explicit user instructions take precedence over skill guidance. If a skill would
 
 Keep final responses concise and direct. Use plain technical language and only as much formatting as improves readability.
 """
-model = "gpt-6.2-sol"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "high"
 personality = 'pragmatic'
 sandbox_mode = 'danger-full-access'
@@ -149,6 +149,10 @@ NODE_REPL_LAZY_TRUSTED_WORKER = "0"
 [mcp_servers.davinci_resolve]
 command = "davinci-resolve-mcp"
 env_vars = ["DISPLAY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS", "XAUTHORITY"]
+
+[mcp_servers.openpencil]
+command = "openpencil-mcp"
+env_vars = ["XDG_RUNTIME_DIR"]
 
 [mcp_servers.chrome-devtools]
 command = "npx"
@@ -507,6 +511,9 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/home/alex/code/cms/work-1"]
+trust_level = "trusted"
+
+[projects."/home/alex/code/aliciaYong"]
 trust_level = "trusted"
 
 [tui]

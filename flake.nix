@@ -151,6 +151,7 @@
       packages.${localSystem} = {
         extenddb = localPkgs.extenddb;
         gortex = localPkgs.gortex;
+        inherit (localPkgs) openpencil-desktop openpencil-tools;
         cms-video-capture-tools = import ./home/alex/video-capture {
           pkgs = localPkgs;
           obs =

@@ -5,6 +5,7 @@ let
   extenddb = import ./extenddb.nix;
   gortex = import ./gortex.nix;
   davinciResolveStudio = import ./davinci-resolve-studio.nix;
+  openpencil = import ./openpencil.nix;
 
 in
 {
@@ -14,6 +15,7 @@ in
     extenddb
     gortex
     davinciResolveStudio
+    openpencil
     ;
 
   default =
@@ -22,5 +24,6 @@ in
     // (awsSam final prev)
     // (extenddb final prev)
     // (gortex final prev)
-    // (davinciResolveStudio final prev);
+    // (davinciResolveStudio final prev)
+    // (openpencil final prev);
 }
