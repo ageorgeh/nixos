@@ -1,4 +1,9 @@
-{ config, inputs, ... }:
+{
+  config,
+  hostName,
+  inputs,
+  ...
+}:
 
 let
   ssh = config.home.homeDirectory + "/.ssh";
@@ -48,11 +53,13 @@ in
   };
 
   age.secrets.openai-key = {
+    enable = hostName == "workstation";
     file = secrets + "/openai-key.age";
     mode = "600";
   };
 
   age.secrets.gemini-api-key = {
+    enable = hostName == "workstation";
     file = secrets + "/gemini-api-key.age";
     mode = "600";
   };
