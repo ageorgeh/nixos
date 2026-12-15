@@ -18,7 +18,7 @@ Explicit user instructions take precedence over skill guidance. If a skill would
 Keep final responses concise and direct. Use plain technical language and only as much formatting as improves readability.
 """
 model = "gpt-6.3-astra"
-model_reasoning_effort = "high"
+model_reasoning_effort = "medium"
 personality = 'pragmatic'
 sandbox_mode = 'danger-full-access'
 service_tier = "default"
@@ -30,11 +30,17 @@ model_context_window = 500000
 CMS_AGENT_EXECUTION = "1"
 
 [features]
-apps = false
+apps = true
 memories = false
 # context_management.experimental_mode = true
 
 [apps]
+[apps._default]
+enabled = false
+
+[apps.connector_openai_video_tool]
+enabled = true
+
 [apps.connector_68df038e0ba48191908c8434991bbac2]
 enabled = false
 
@@ -153,12 +159,15 @@ command = "davinci-resolve-mcp"
 env_vars = ["DISPLAY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS", "XAUTHORITY"]
 
 [mcp_servers.openpencil]
-command = "openpencil-mcp"
-env_vars = ["XDG_RUNTIME_DIR"]
+url = "https://cloud.openpencil.dev/mcp"
+http_headers_helper = "cat /home/alex/.config/openpencil/codex-browser-headers.json"
 
 [mcp_servers.chrome-devtools]
 command = "npx"
 args = ["-y", "chrome-devtools-mcp@latest", "--autoConnect"]
+
+[mcp_servers.local_audio]
+command = "local-audio-mcp"
 
 [memories]
 generate_memories = false

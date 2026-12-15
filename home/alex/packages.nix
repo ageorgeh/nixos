@@ -166,6 +166,7 @@ in
         gortex
         davinci-resolve-studio
         resolveMcp
+        (pkgs.callPackage ./audio-mcp { })
         direnv
 
         # Google drive

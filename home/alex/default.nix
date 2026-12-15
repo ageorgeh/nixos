@@ -24,6 +24,7 @@ in
     ./environment.nix # Env variables
 
     ./filesystem.nix # home files
+    ./workspace.nix
 
     ./theme.nix # gtk theme config
 

@@ -150,6 +150,7 @@
       lib = import ./lib/default.nix { };
 
       packages.${localSystem} = {
+        local-audio-mcp = localPkgs.callPackage ./home/alex/audio-mcp { };
         extenddb = localPkgs.extenddb;
         gortex = localPkgs.gortex;
         inherit (localPkgs) openpencil-desktop openpencil-tools;
