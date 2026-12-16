@@ -1,57 +1,59 @@
+-- Run fixes in order before Conform formats the same buffer and Vim writes it once.
+local function fix(buf, server, command)
+	local client = vim.lsp.get_clients({ bufnr = buf, name = server })[1]
+	if not client then
+		return
+	end
+	local doc = { uri = vim.uri_from_bufnr(buf) }
+	if server == "eslint" then
+		doc.version = vim.lsp.util.buf_versions[buf]
+	end
+	local result, err = client:request_sync("workspace/executeCommand", {
+		command = command,
+		arguments = { doc },
+	}, 1500, buf)
+	if not result or result.err then
+		vim.notify(
+			server .. " fix failed: " .. (err or (result and result.err.message) or "no response"),
+			vim.log.levels.WARN
+		)
+	end
+end
+
 return {
 	"stevearc/conform.nvim",
-	event = { "BufWritePre" },
-	cmd = { "ConformInfo" },
-	---@module "conform"
-	---@type conform.setupOpts
-	opts = {
-		-- Define your formatters
-		formatters_by_ft = {
-			lua                = { "stylua" },
-			python             = { "isort", "black" },
-			javascript         = { lsp_format = 'prefer', name = 'oxfmt' },
-			typescript         = { lsp_format = 'prefer', name = 'oxfmt' },
-			svelte             = { lsp_format = 'prefer', name = 'oxfmt' },
-			css                = { lsp_format = 'prefer', name = 'oxfmt' },
-			json               = { lsp_format = 'prefer', name = 'oxfmt' },
-			jsonc              = { lsp_format = 'prefer', name = 'oxfmt' },
-			markdown           = { lsp_format = 'prefer', name = 'oxfmt' },
-			yaml               = { lsp_format = 'prefer', name = 'oxfmt' },
-			['yaml.ghactions'] = { lsp_format = 'prefer', name = 'oxfmt' },
-
-			-- svelte = function(bufnr)
-			-- 	local filename = vim.api.nvim_buf_get_name(bufnr)
-			-- 	local function ends_with(str, ending)
-			-- 		return ending == "" or str:sub(- #ending) == ending
-			-- 	end
-			-- 	if ends_with(filename, ".md.svelte") then
-			-- 		return { "svx_split_formatter" }
-			-- 	else
-			-- 		return { lsp_format = "prefer" }
-			-- 	end
-			-- end,
-			svx                = { "svx_split_formatter" },
-		},
-		-- Set default options
-		default_format_opts = {
-			lsp_format = "prefer",
-		},
-		-- Set up format-on-save
-		format_on_save = { timeout_ms = 500, lsp_format = "prefer", },
-		-- Customize formatters
-		formatters = {
-			shfmt = {
-				prepend_args = { "-i", "2" },
+	lazy = false,
+	dependencies = { "neovim/nvim-lspconfig" },
+	cmd = "ConformInfo",
+	opts = function()
+		local by_ft = {
+			lua = { "stylua" },
+			python = { "isort", "black" },
+			svx = { "svx_split_formatter", lsp_format = "never" },
+		}
+		for _, ft in ipairs(vim.lsp.config.oxfmt.filetypes) do
+			by_ft[ft] = { "oxfmt", lsp_format = "fallback", name = "oxfmt" }
+		end
+		return {
+			formatters_by_ft = by_ft,
+			default_format_opts = { lsp_format = "fallback" },
+			format_on_save = function(buf)
+				fix(buf, "oxlint", "oxc.fixAll")
+				fix(buf, "eslint", "eslint.applyAllFixes")
+				return { timeout_ms = 1500 }
+			end,
+			formatters = {
+				-- Use the CLI in configured projects, even while the server starts.
+				oxfmt = { require_cwd = true },
+				svx_split_formatter = {
+					command = "bun",
+					args = { vim.fn.stdpath("config") .. "/scripts/format_md_svelte.ts", "$FILENAME" },
+					stdin = true,
+				},
 			},
-			svx_split_formatter = {
-				command = "bun",
-				args = { vim.fn.stdpath("config") .. "/scripts/format_md_svelte.ts", "$FILENAME" },
-				stdin = true,
-			},
-		},
-	},
+		}
+	end,
 	init = function()
-		-- If you want the formatexpr, here is the place to set it
 		vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
 	end,
 }

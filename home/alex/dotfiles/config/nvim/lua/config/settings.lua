@@ -1,8 +1,8 @@
 -- User options
 -- https://neovim.io/doc/user/options.html
 
-vim.o.updatetime = 300      -- Faster hover time (4000ms default)
-vim.o.number = true         -- Show absolute line number on the current line
+vim.o.updatetime = 250
+vim.o.number = true -- Show absolute line number on the current line
 vim.o.relativenumber = true -- Show relative line numbers on all other lines
 
 -- 4 spaces for indents
@@ -30,13 +30,12 @@ vim.o.termguicolors = true
 vim.o.scrolloff = 8
 vim.o.signcolumn = "yes"
 
-vim.o.updatetime = 50
-
 vim.o.colorcolumn = "80"
 
--- Dagnostic settings
+-- Diagnostic settings
 vim.diagnostic.config({
-	virtual_text = true,
+	virtual_text = { current_line = false },
+	virtual_lines = { current_line = true },
 	severity_sort = true,
 	underline = true,
 	float = {
@@ -59,8 +58,8 @@ vim.o.foldcolumn = "1"
 vim.o.foldlevel = 99
 vim.o.foldlevelstart = 99
 vim.o.foldenable = true
-vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-vim.wo.foldmethod = "expr"
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldmethod = "expr"
 
 vim.opt.conceallevel = 2
 

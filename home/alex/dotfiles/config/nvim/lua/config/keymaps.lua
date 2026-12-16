@@ -101,59 +101,8 @@ vim.keymap.set("n", "<C-\\>", ":<C-U>TmuxNavigatePrevious<CR>")
 vim.keymap.set("n", "<leader>lg", "<cmd>LazyGit<CR>", { desc = "LazyGit" })
 
 ---------------------- LSP ----------------------
--- https://neovim.io/doc/user/lsp.html#vim.lsp.buf.hover()
-
-function RestartAllLsps()
-	local buffers = vim.api.nvim_list_bufs()
-	local real_buffers = {}
-
-	for _, bufnr in ipairs(buffers) do
-		if vim.api.nvim_buf_is_loaded(bufnr)
-			and vim.bo[bufnr].buflisted
-			and vim.bo[bufnr].buftype == ""
-			and vim.api.nvim_buf_get_name(bufnr) ~= ""
-		then
-			if vim.bo[bufnr].modified then
-				vim.api.nvim_buf_call(bufnr, function()
-					vim.cmd("silent update")
-				end)
-			end
-			table.insert(real_buffers, bufnr)
-		end
-	end
-
-	local clients = vim.lsp.get_clients()
-	if vim.tbl_isempty(clients) then
-		return
-	end
-
-	for _, client in ipairs(clients) do
-		vim.lsp.stop_client(client.id, true)
-	end
-
-	vim.defer_fn(function()
-		for _, bufnr in ipairs(real_buffers) do
-			if vim.api.nvim_buf_is_valid(bufnr) and vim.api.nvim_buf_is_loaded(bufnr) then
-				vim.api.nvim_buf_call(bufnr, function()
-					vim.cmd("silent edit")
-				end)
-			end
-		end
-
-		vim.cmd("silent LspStart")
-	end, 500)
-end
-
-vim.keymap.set("n", "<leader>lr", "<cmd>lsp restart<CR>", { desc = "Restart all LSPs" })
-
-
--- C-K hover https://neovim.io/doc/user/lsp.html#vim.lsp.buf.hover()
--- C-] Jump to definition. C-t to go back
--- [-d and ]-d to move the cursor to previous / next errors
--- grn renames all references of the symbol under the cursor
--- grr lists all references of the symbol under the cursor
--- gri lists the implementations for the symbol under the cursor
--- C-s in insert mode displays the function signature of the symbol under the cursor
+vim.keymap.set("n", "<leader>lr", "<cmd>lsp restart<CR>", { desc = "Restart LSPs" })
+vim.keymap.set("n", "<leader>ld", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 
 -- Moving highlighted blocks around with shift + j|k
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")

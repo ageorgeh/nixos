@@ -19,7 +19,7 @@ return {
 			if not path or path == "" then
 				return ""
 			end
-			return vim.loop.fs_realpath(path) or path
+			return vim.uv.fs_realpath(path) or path
 		end
 
 		local api = require("tabby.module.api")

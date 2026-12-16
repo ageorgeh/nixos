@@ -527,6 +527,9 @@ trust_level = "trusted"
 [projects."/home/alex/code/aliciaYong"]
 trust_level = "trusted"
 
+[projects."/home/alex/code/emulsive/emulsive-1"]
+trust_level = "trusted"
+
 [tui]
 screen_reader_detection_done = true
 

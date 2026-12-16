@@ -83,6 +83,7 @@ in
       eslint_d # Eslint
       nixfmt # Nix formatter
       oxfmt
+      oxlint
 
       dart-sass # SASS globally installed
       imagemagick # Image manipulation
@@ -150,6 +151,7 @@ in
       svelte-language-server # Svelte
       tailwindcss-language-server # Tailwind
       nixd # Nix
+      tombi # TOML
       yaml-language-server # yaml
       vscode-langservers-extracted # JSON
       mdx-language-server # MDX

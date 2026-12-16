@@ -21,3 +21,14 @@ nix path-info ".#darwinConfigurations.laptop.system" --system "aarch64-darwin"
 nix path-info --derivation ".#darwinConfigurations.laptop.system"
 nix-store -q --outputs /nix/store/czj8yigzkfpwlds06jbaqfyhxkr5jppv-darwin-system-26.05.0fc4e7a.drv
 nix path-info -r "/nix/store/zndqfli07663g4f6f8jw9hqkg0krircn-darwin-system-26.05.0fc4e7a"
+
+
+
+evaluation warning: stdenv.isLinux is deprecated, use stdenv.hostPlatform.isLinux instead
+evaluation warning: stdenv.isDarwin is deprecated, use stdenv.hostPlatform.isDarwin instead
+evaluation warning: 'nvtopPackages.nvidia' has been replaced by 'nvtop', which supports all GPU families
+evaluation warning: 'nvtopPackages.nvidia' has been replaced by 'nvtop', which supports all GPU families
+evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'
+evaluation warning: The xorg package set has been deprecated, 'xorg.libxcb' has been renamed to 'libxcb'
+
+Github runners seem to get built during the process though im pretty sure we dont use them at all here

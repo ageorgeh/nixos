@@ -5,6 +5,8 @@ return {
 		dependencies = { "nvim-tree/nvim-web-devicons" },
 		config = function()
 			require("nvim-tree").setup({
+				disable_netrw = true,
+				hijack_netrw = false,
 				on_attach = function(bufnr)
 					local copy_file_to_clipboard = require('utils.fs')
 					local api = require("nvim-tree.api")

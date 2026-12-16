@@ -101,8 +101,6 @@ function M.load(cwd)
 
 	local ok, decoded = pcall(vim.fn.json_decode, cleaned)
 	if not ok then
-		print(raw)
-		print(cleaned)
 		vim.notify("Failed parsing JSONC at " .. path, vim.log.levels.ERROR)
 		return nil
 	end
