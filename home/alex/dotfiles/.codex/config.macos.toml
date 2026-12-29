@@ -18,8 +18,8 @@ Explicit user instructions take precedence over skill guidance. If a skill would
 
 Keep final responses concise and direct. Use plain technical language and only as much formatting as improves readability.
 """
-model = "gpt-6.2-sol"
-model_reasoning_effort = "high"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
 personality = 'pragmatic'
 sandbox_mode = 'danger-full-access'
 service_tier = "default"
@@ -31,12 +31,18 @@ model_context_window = 500000
 CMS_AGENT_EXECUTION = "1"
 
 [features]
-apps = false
+apps = true
 memories = false
 # context_management.experimental_mode = true
 js_repl = false
 
 [apps]
+[apps._default]
+enabled = false
+
+[apps.connector_openai_video_tool]
+enabled = true
+
 [apps.connector_68df038e0ba48191908c8434991bbac2]
 enabled = false
 
@@ -104,11 +110,14 @@ NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1209.21633"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/alex/.codex/plugins/cache/openai-bundled/browser/26.1209.21633/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1218.102019"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/alex/.codex/plugins/cache/openai-bundled/browser/26.1218.102019/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 SKY_CUA_SERVICE_PATH = "/Users/alex/.codex/computer-use/Codex Computer Use.app"
 CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
 NODE_REPL_LAZY_TRUSTED_WORKER = "0"
+SKY_ENABLE_AUDIO = "1"
+NODE_REPL_ENABLE_AUDIO = "1"
+SKY_AUDIO_MODEL_ALLOWLIST = '["gpt-6.3-astra"]'
 
 [mcp_servers.chrome-devtools]
 command = "npx"
@@ -168,6 +177,9 @@ enabled = true
 [plugins."chrome@openai-bundled"]
 enabled = true
 
+[plugins."plan@openai-bundled"]
+enabled = true
+
 [tui]
 screen_reader_detection_done = true
 
@@ -179,7 +191,7 @@ gpt-6-astra = 4
 
 [desktop]
 followUpQueueMode = "steer"
-conversationDetailMode = "STEPS_PROSE"
+conversationDetailMode = "STEPS_COMMANDS"
 ambient-suggestions-enabled = true
 show-context-window-usage = true
 appearanceTheme = "dark"
@@ -194,4 +206,10 @@ source_type = "local"
 source = "/Users/alex/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
 
 [projects."/Users/alex/nixos-config"]
+trust_level = "trusted"
+
+[projects."/Users/alex/code/emulsive/emulsive-1"]
+trust_level = "trusted"
+
+[projects."/Users/alex/code/deepCutDiva"]
 trust_level = "trusted"

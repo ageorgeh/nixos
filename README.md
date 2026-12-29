@@ -105,6 +105,34 @@ The [laptop config](hosts/laptop/default.nix) declares Homebrew casks and App St
 Account sign-ins, licences, privacy permissions, and system-extension approvals are handled in macOS or the app.
 Steam manages its own client updates and game library.
 
+#### CMS development database on the Mac
+
+The laptop starts PostgreSQL 17 and ExtendDB as user launch agents at login. PostgreSQL uses a private Unix
+socket under `~/.local/share/cms-extenddb`. ExtendDB listens on `https://localhost:8443`. The database, local
+certificate and generated admin password persist there across switches. Keep that directory private.
+
+After the first `nixos-build`, open a fresh login shell and run
+`pnpm --filter scripts run dev:localDatabase` from the CMS checkout to provision the isolated Vitest accounts.
+Check `~/Library/Logs/cms-postgres.log` and `~/Library/Logs/cms-extenddb.log` for startup failures.
+Keep the PostgreSQL major version pinned until the local cluster has been migrated.
+
+#### Social video on the Mac
+
+Run `nixos-build` to install the video tools. The laptop activation script installs Blackmagic's signed Resolve
+Studio package. When nixpkgs changes its Resolve version, update the Mac ZIP checksum in
+`hosts/laptop/resolve-studio.nix`. Activate Studio and enable local external scripting before running CMS.
+Home Manager provides `cms-resolve-python` and the `davinci-resolve-studio` batch launcher.
+
+Home Manager also provides Blender (the Apple Silicon bundle in `hosts/laptop/blender.nix`), REAPER,
+OpenPencil desktop and CLI, yt-dlp, Fontconfig and Python with NumPy. Select `METAL` for CMS Blender previews.
+For browser-backed graphics, start Docker Desktop and run `pnpm run playwright:server` in the consumer
+project. Standalone scripts that launch Chromium directly need their own browser.
+
+The laptop and workstation share the [Blender character library](home/alex/blender-characters.nix) at
+`~/.local/share/cms/blender-characters`. It pins MPFB, Hand Posing and MakeHuman's CC0 clothing and other
+mesh assets. Blender supplies Rigify. The CMS loads the add-ons in its own Blender session. You can open the
+resulting rigged scenes without installing the add-ons in your personal Blender profile.
+
 #### Updates
 
 Keep the laptop on current stable releases. Review flake input updates, build the laptop config, and apply it with `nixos-build`. The switch installs missing Homebrew casks with `brew bundle --no-upgrade`. Upgrade existing casks deliberately from the applied catalog. Use the App Store and vendor updaters for the manual installs listed above.

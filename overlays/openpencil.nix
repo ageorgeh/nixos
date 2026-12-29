@@ -1,9 +1,23 @@
 final: prev:
 let
   version = "0.18.0";
-in
-{
-  openpencil-desktop = prev.stdenv.mkDerivation {
+  macDesktop = prev.stdenvNoCC.mkDerivation {
+    pname = "openpencil-desktop";
+    inherit version;
+    src = prev.fetchurl {
+      url = "https://github.com/open-pencil/open-pencil/releases/download/v${version}/OpenPencil_aarch64.app.tar.gz";
+      hash = "sha256-Qx6NUow/PfQkfI2h5EDRuHbJDIpaobMANVbQDIj21xA=";
+    };
+    dontUnpack = true;
+    dontFixup = true; # Preserve the signed application bundle.
+    installPhase = ''
+      mkdir -p "$out/Applications"
+      tar -xzf "$src" -C "$out/Applications"
+      test -d "$out/Applications/OpenPencil.app"
+    '';
+    meta.platforms = [ "aarch64-darwin" ];
+  };
+  linuxDesktop = prev.stdenv.mkDerivation {
     pname = "openpencil-desktop";
     inherit version;
     # Use the Debian build so autoPatchelf can link it to NixOS's WebKitGTK.
@@ -62,6 +76,9 @@ in
     };
   };
 
+in
+{
+  openpencil-desktop = if prev.stdenv.hostPlatform.isDarwin then macDesktop else linuxDesktop;
   openpencil-tools = prev.buildNpmPackage {
     pname = "openpencil-tools";
     inherit version;

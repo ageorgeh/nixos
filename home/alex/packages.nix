@@ -7,31 +7,6 @@
 let
   inherit (pkgs.stdenv.hostPlatform) isLinux isDarwin;
 
-  # Official terminal client; the current nixpkgs LocalSend package ships only the desktop app.
-  localsendCli = pkgs.stdenvNoCC.mkDerivation {
-    pname = "localsend-cli";
-    version = "1.18.2";
-    src = pkgs.fetchurl {
-      url = "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-CLI-1.18.2-linux-x86-64.tar.gz";
-      hash = "sha256-9amG4LRwG5qv65dHIlovPjFOl6umGz3XydB2Im9RKwg=";
-    };
-    sourceRoot = ".";
-    nativeBuildInputs = [ pkgs.autoPatchelfHook ];
-    buildInputs = [ pkgs.stdenv.cc.cc.lib ];
-    installPhase = ''
-      runHook preInstall
-      install -Dm755 localsend-cli "$out/bin/localsend-cli"
-      runHook postInstall
-    '';
-    meta = {
-      description = "Official LocalSend terminal client";
-      homepage = "https://localsend.org";
-      license = lib.licenses.asl20;
-      mainProgram = "localsend-cli";
-      platforms = [ "x86_64-linux" ];
-    };
-  };
-
   # Codex spawns MCP servers from temporary threads. Bubblewrap's parent-death
   # signal follows that thread; stdin EOF already handles normal MCP shutdown.
   resolveMcpFhs = pkgs.davinci-resolve-studio.override {
@@ -43,11 +18,13 @@ let
   '';
 in
 {
+  home.file.".local/share/cms/blender-characters" = lib.mkIf (hostName == "workstation" || hostName == "laptop") {
+    source = pkgs.callPackage ./blender-characters.nix { };
+  };
+
   home.packages =
     with pkgs;
     [
-      # playwright-driver.browsers
-
       # Fonts
       nerd-fonts.jetbrains-mono
       atkinson-hyperlegible-mono # Provides "Atkinson Hyperlegible Mono"
@@ -93,6 +70,7 @@ in
       awscli2 # AWS CLI
       aws-sam-cli # AWS SAM CLI
       lsof # List open files
+      rsync
       typst # Latex alternative
       pandoc # Document conversion
       # Go
@@ -174,7 +152,6 @@ in
         # Google drive
         rclone
         fuse
-        rsync
 
         # Resource monitoring
         btop # Better top
@@ -263,17 +240,24 @@ in
       with pkgs;
       [
         ghostscript
+        (pkgs.callPackage ../../hosts/laptop/blender.nix { })
+        reaper
+        fontconfig
+        dejavu_fonts # Condensed Bold for Social educational overlays
         vlc-bin
-        python314
+        qbittorrent
+        (python314.withPackages (ps: [ ps.numpy ]))
         tiddl
         uv
       ]
     )
-    ++ lib.optionals (isLinux && hostName == "workstation") [
-      localsendCli
+    ++ lib.optionals (hostName == "workstation" || hostName == "laptop") [
+      pkgs.localsend-cli
       pkgs.openpencil-desktop
       pkgs.openpencil-tools
-      pkgs.sccache
       pkgs.yt-dlp
+    ]
+    ++ lib.optionals (isLinux && hostName == "workstation") [
+      pkgs.sccache
     ];
 }

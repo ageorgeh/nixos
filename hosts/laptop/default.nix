@@ -14,8 +14,21 @@ in
   imports = [
 
     ./users.nix
+    ./extenddb.nix
+    ./resolve-studio.nix
     # ./dock.nix
   ];
+
+  # Fontconfig looks here for the rules that load Home Manager's font directories.
+  environment.etc."fonts/fonts.conf".text = ''
+    <fontconfig>
+      <include prefix="xdg" ignore_missing="yes">fontconfig/conf.d</include>
+      <dir>/Library/Fonts</dir>
+      <dir>/System/Library/Fonts</dir>
+      <dir>~/Library/Fonts</dir>
+      <cachedir prefix="xdg">fontconfig</cachedir>
+    </fontconfig>
+  '';
 
   homebrew = {
     enable = true;
@@ -42,6 +55,23 @@ in
       "unnaturalscrollwheels"
       "wireshark-app"
       "zoom"
+    ];
+  };
+
+  # Give Kitty's Fish sessions the system PATH and aliases, including nixos-build.
+  programs.fish.enable = true;
+
+  # Match Hyprland's 600 ms delay and 25 Hz exactly, even if macOS rounds the preference.
+  launchd.user.agents.keyboard-repeat.serviceConfig = {
+    RunAtLoad = true;
+    ProgramArguments = [
+      "/usr/bin/hidutil"
+      "property"
+      "--set"
+      (builtins.toJSON {
+        HIDInitialKeyRepeat = 600000000;
+        HIDKeyRepeat = 40000000;
+      })
     ];
   };
 
@@ -139,16 +169,14 @@ in
         "com.apple.mouse.scaling" = -1.0;
       };
 
+      # KeyRepeat is in 1/60 s. The regular nix-darwin option only accepts integers.
+      CustomUserPreferences.NSGlobalDomain.KeyRepeat = 2.4;
       NSGlobalDomain = {
         AppleShowAllExtensions = true;
         AppleShowAllFiles = true;
         ApplePressAndHoldEnabled = false;
 
-        # 120, 90, 60, 30, 12, 6, 2
-        KeyRepeat = 2;
-
-        # 120, 94, 68, 35, 25, 15
-        InitialKeyRepeat = 15;
+        InitialKeyRepeat = 36;
         "com.apple.mouse.tapBehavior" = 1;
         "com.apple.sound.beep.volume" = 0.0;
         "com.apple.sound.beep.feedback" = 0;
