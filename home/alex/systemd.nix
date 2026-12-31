@@ -19,7 +19,7 @@ let
   };
 in
 {
-  systemd.user.services = lib.mkIf pkgs.stdenv.isLinux {
+  systemd.user.services = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     # Google drive
     # journalctl --user -u rclone-gdrive.service -b -n 100 --no-pager
 

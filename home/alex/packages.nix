@@ -155,7 +155,7 @@ in
 
         # Resource monitoring
         btop # Better top
-        nvtopPackages.nvidia # Nvidia top
+        nvtop # GPU monitor
         iperf
 
         # Hyprland

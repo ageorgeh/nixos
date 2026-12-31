@@ -1,7 +1,7 @@
 { lib, pkgs, ... }:
 
 {
-  xdg.desktopEntries = lib.mkIf pkgs.stdenv.isLinux {
+  xdg.desktopEntries = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     hyprpicker = {
       name = "Hyprpicker";
       genericName = "Color Picker";

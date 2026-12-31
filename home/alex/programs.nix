@@ -89,7 +89,7 @@
   };
 
   # OBS
-  programs.obs-studio = lib.mkIf pkgs.stdenv.isLinux {
+  programs.obs-studio = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     enable = true;
 
     package = pkgs.obs-studio.override {

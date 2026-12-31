@@ -3,7 +3,7 @@
 let
   browser = "firefox.desktop";
 in
-lib.mkIf pkgs.stdenv.isLinux {
+lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
   services.xsettingsd.enable = true;
   dconf.settings."org/gtk/settings/file-chooser" = {
     location-mode = "filename-entry";

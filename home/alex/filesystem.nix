@@ -20,7 +20,6 @@ let
     ".config/hypr"
     ".config/mako"
     ".config/scripts/layout-bun"
-    ".config/scripts/quicksettings.sh"
     ".config/tofi"
     ".config/uwsm"
     ".config/waybar"
@@ -29,7 +28,7 @@ let
 in
 {
   # Directory structure
-  xdg.userDirs = lib.mkIf pkgs.stdenv.isLinux {
+  xdg.userDirs = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     enable = true;
     createDirectories = true;
     setSessionVariables = true;

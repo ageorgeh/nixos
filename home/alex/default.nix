@@ -5,7 +5,7 @@
   ...
 }:
 let
-  isLinux = pkgs.stdenv.isLinux;
+  isLinux = pkgs.stdenv.hostPlatform.isLinux;
 in
 {
   imports = [
@@ -33,7 +33,7 @@ in
   ];
 
   home.username = "alex";
-  home.homeDirectory = if pkgs.stdenv.isDarwin then "/Users/alex" else "/home/alex";
+  home.homeDirectory = if pkgs.stdenv.hostPlatform.isDarwin then "/Users/alex" else "/home/alex";
   home.stateVersion = "24.11";
 
   programs.home-manager.enable = true;

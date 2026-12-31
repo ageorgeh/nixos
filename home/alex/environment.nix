@@ -7,7 +7,7 @@
 }:
 let
   homeDir = config.home.homeDirectory;
-  isLinux = pkgs.stdenv.isLinux;
+  isLinux = pkgs.stdenv.hostPlatform.isLinux;
 
   env = {
     EDITOR = "nvim";
